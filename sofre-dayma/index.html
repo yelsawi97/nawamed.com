@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سفرة دايمة · Sofre Dayma — Egyptian Home Catering</title>
+<meta name="description" content="Sofre Dayma — Egyptian home-cooked catering for family gatherings, iftars, engagements and office lunches. Mahshi, fattah, roast duck, béchamel, om ali and more, by the tray.">
+<meta property="og:title" content="سفرة دايمة · Sofre Dayma">
+<meta property="og:description" content="Egyptian home cooking, by the tray — for every table you set.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f7efe1;
+    --paper:#fbf6ec;
+    --ink:#2b1a12;
+    --ink-soft:#5c4436;
+    --pomegranate:#a8321f;
+    --pomegranate-dark:#7e2414;
+    --saffron:#e3a12f;
+    --olive:#1f4d3a;
+    --olive-soft:#2e6a51;
+    --line:#e3d4bb;
+    --radius:18px;
+    --shadow:0 18px 40px -18px rgba(43,26,18,.35);
+    --display:'Fraunces', Georgia, serif;
+    --body:'Inter', system-ui, sans-serif;
+  }
+  html[lang="ar"]{ --display:'Aref Ruqaa','Tajawal',serif; --body:'Tajawal',system-ui,sans-serif; }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.65;font-size:17px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- khayamiya pattern band ---------- */
+  .khayamiya{
+    height:22px;
+    background-color:var(--pomegranate);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cg fill='none' stroke-width='1.6'%3E%3Cpolygon points='22,2 31,11 22,20 13,11' stroke='%23e3a12f'/%3E%3Crect x='17.5' y='6.5' width='9' height='9' stroke='%23f7efe1'/%3E%3Ccircle cx='0' cy='11' r='3' fill='%231f4d3a' stroke='none'/%3E%3Ccircle cx='44' cy='11' r='3' fill='%231f4d3a' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat:repeat-x;background-position:center;
+  }
+  .stars{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23e3d4bb' stroke-width='1'%3E%3Crect x='18' y='18' width='24' height='24'/%3E%3Crect x='18' y='18' width='24' height='24' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(251,246,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-mark{width:40px;height:40px;flex:none}
+  .logo-text{display:flex;flex-direction:column;line-height:1}
+  .logo-ar{font-family:'Aref Ruqaa',serif;font-size:24px;font-weight:700;color:var(--pomegranate)}
+  .logo-en{font-family:'Fraunces',serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);margin-top:3px}
+  .nav-links{display:flex;gap:26px;list-style:none;font-weight:500;font-size:15px}
+  .nav-links a{text-decoration:none;opacity:.85}
+  .nav-links a:hover{opacity:1;color:var(--pomegranate)}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .lang-btn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font:600 13px/1 'Inter','Tajawal',sans-serif;cursor:pointer;color:var(--ink)}
+  .lang-btn:hover{background:var(--ink);color:var(--paper)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;text-decoration:none;border:none;cursor:pointer;font-family:var(--body);font-size:16px;transition:transform .2s, background .2s, box-shadow .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--pomegranate);color:#fff;box-shadow:0 10px 24px -10px var(--pomegranate)}
+  .btn-primary:hover{background:var(--pomegranate-dark)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+  .btn-sm{padding:9px 16px;font-size:14px}
+  @media (max-width:880px){ .nav-links{display:none} .nav .btn-sm{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;background:var(--cream);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:70px 0 80px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+  html[lang="ar"] .eyebrow{letter-spacing:0;font-size:16px}
+  .eyebrow::before{content:"";width:28px;height:2px;background:var(--saffron)}
+  .hero h1{font-family:'Aref Ruqaa',serif;font-size:clamp(64px,10vw,124px);line-height:1.05;color:var(--pomegranate);margin:14px 0 6px}
+  .hero .translit{font-family:'Fraunces',serif;font-style:italic;font-size:20px;color:var(--ink-soft)}
+  .hero .lead{font-size:clamp(18px,2vw,22px);max-width:34ch;margin:22px 0 32px;color:var(--ink)}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:38px;font-size:14px;color:var(--ink-soft)}
+  .hero-meta b{display:block;font-family:var(--display);font-size:26px;color:var(--olive);line-height:1.1}
+  .sofra-art{width:100%;max-width:520px;margin-inline:auto;filter:drop-shadow(0 30px 40px rgba(43,26,18,.25))}
+  .sofra-art .spin{transform-origin:260px 260px;animation:spin 120s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){ .sofra-art .spin{animation:none} }
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;padding:44px 0 56px;text-align:center}
+    .hero .lead{margin-inline:auto}
+    .hero-ctas,.hero-meta{justify-content:center}
+    .sofra-art{max-width:360px;order:-1}
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:48px}
+  .section-head.center{margin-inline:auto;text-align:center}
+  .section-head h2{font-family:var(--display);font-size:clamp(34px,4.6vw,54px);line-height:1.12;margin:10px 0 14px;color:var(--ink)}
+  .section-head p{color:var(--ink-soft);font-size:18px}
+  @media (max-width:640px){ section{padding:68px 0} }
+
+  /* story */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .quote-card{background:var(--olive);color:var(--cream);border-radius:28px;padding:48px 40px;position:relative;box-shadow:var(--shadow)}
+  .quote-card .ar{font-family:'Aref Ruqaa',serif;font-size:clamp(46px,6vw,72px);line-height:1.1;color:var(--saffron)}
+  .quote-card .gloss{font-family:'Fraunces',serif;font-style:italic;font-size:22px;margin-top:10px}
+  .quote-card .note{margin-top:22px;opacity:.85;font-size:16px}
+  .quote-card::after{content:"";position:absolute;inset:14px;border:1px dashed rgba(247,239,225,.35);border-radius:20px;pointer-events:none}
+  .pillars{display:grid;gap:22px;margin-top:30px}
+  .pillar{display:flex;gap:16px;align-items:flex-start}
+  .pillar-ico{flex:none;width:46px;height:46px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:22px;border:1px solid var(--line)}
+  .pillar h3{font-family:var(--display);font-size:21px;margin-bottom:2px}
+  .pillar p{color:var(--ink-soft);font-size:16px}
+  @media (max-width:880px){ .story-grid{grid-template-columns:1fr;gap:36px} }
+
+  /* menu */
+  .menu-section{background:var(--cream)}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:40px}
+  .tab{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 20px;font:600 15px var(--body);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--cream)}
+  .menu-panel{display:none}
+  .menu-panel.active{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .dish{display:flex;gap:16px;padding:22px 0;border-bottom:1px dashed var(--line)}
+  .dish-dot{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line), inset 0 -6px 0 rgba(0,0,0,.08)}
+  .dish-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .dish h3{font-family:var(--display);font-size:22px;line-height:1.25}
+  .dish .alt{font-size:14px;color:var(--olive);font-weight:600;white-space:nowrap}
+  .dish p{color:var(--ink-soft);font-size:15.5px;margin-top:4px}
+  .tag{display:inline-block;font-size:12px;font-weight:700;background:var(--saffron);color:var(--ink);border-radius:999px;padding:2px 10px;margin-top:8px}
+  .menu-note{text-align:center;margin-top:36px;color:var(--ink-soft);font-size:15px}
+  @media (max-width:760px){ .menu-panel.active{grid-template-columns:1fr} }
+
+  /* packages */
+  .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .pkg{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;display:flex;flex-direction:column;position:relative;transition:transform .25s, box-shadow .25s}
+  .pkg:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .pkg.featured{background:var(--pomegranate);color:#fff;border-color:var(--pomegranate)}
+  .pkg.featured p,.pkg.featured li{color:rgba(255,255,255,.88)}
+  .pkg .badge{position:absolute;top:-13px;inset-inline-start:28px;background:var(--saffron);color:var(--ink);font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+  .pkg .ar-name{font-family:'Aref Ruqaa',serif;font-size:34px;line-height:1.1}
+  .pkg .serves{font-weight:700;margin:6px 0 16px;color:var(--olive)}
+  .pkg.featured .serves{color:var(--saffron)}
+  .pkg p{color:var(--ink-soft);font-size:15.5px}
+  .pkg ul{list-style:none;margin:18px 0 26px;display:grid;gap:8px}
+  .pkg li{font-size:15.5px;color:var(--ink-soft);padding-inline-start:22px;position:relative}
+  .pkg li::before{content:"✦";position:absolute;inset-inline-start:0;color:var(--saffron);font-size:13px;top:2px}
+  .pkg .btn{margin-top:auto}
+  .pkg.featured .btn{background:#fff;color:var(--pomegranate)}
+  @media (max-width:900px){ .packages{grid-template-columns:1fr;max-width:480px;margin-inline:auto} }
+
+  /* occasions */
+  .occasions{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .occ{border-radius:var(--radius);padding:28px 22px;color:var(--cream);min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+  .occ .ico{font-size:34px;position:absolute;top:20px;inset-inline-start:22px}
+  .occ h3{font-family:var(--display);font-size:22px;line-height:1.2}
+  .occ p{font-size:14.5px;opacity:.88;margin-top:4px}
+  .occ:nth-child(1){background:var(--olive)}
+  .occ:nth-child(2){background:var(--ink)}
+  .occ:nth-child(3){background:var(--pomegranate)}
+  .occ:nth-child(4){background:#8a5a2b}
+  .occ::after{content:"";position:absolute;inset:auto -40px -40px auto;width:140px;height:140px;border-radius:50%;border:16px solid rgba(255,255,255,.07)}
+  html[dir="rtl"] .occ::after{inset:auto auto -40px -40px}
+  @media (max-width:900px){ .occasions{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:520px){ .occasions{grid-template-columns:1fr} }
+
+  /* steps */
+  .steps-section{background:var(--ink);color:var(--cream)}
+  .steps-section .section-head h2{color:var(--cream)}
+  .steps-section .section-head p{color:rgba(247,239,225,.75)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+  .step{border-top:2px solid var(--saffron);padding-top:22px}
+  .step .num{font-family:'Fraunces',serif;font-size:56px;font-weight:900;color:var(--saffron);line-height:1}
+  .step h3{font-family:var(--display);font-size:24px;margin:10px 0 6px}
+  .step p{color:rgba(247,239,225,.78);font-size:16px}
+  @media (max-width:800px){ .steps{grid-template-columns:1fr} }
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+  .g-item{border-radius:14px;overflow:hidden;position:relative;background:var(--cream);text-decoration:none}
+  .g-item:nth-child(1){grid-row:span 2;grid-column:span 2}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .g-item:hover img{transform:scale(1.05)}
+  .g-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+  .g-fallback span{font-family:'Aref Ruqaa',serif;font-size:28px;color:var(--pomegranate)}
+  .g-fallback small{display:block;font-family:var(--body);font-size:13px;color:var(--ink-soft);margin-top:4px}
+  .g-item:nth-child(1) .g-fallback span{font-size:48px}
+  .ig-link{display:flex;justify-content:center;margin-top:30px}
+  @media (max-width:760px){ .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px} }
+
+  /* order */
+  .order-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+  .contact-list{list-style:none;display:grid;gap:18px;margin-top:28px}
+  .contact-list li{display:flex;gap:14px;align-items:center}
+  .contact-list .pillar-ico{background:var(--paper)}
+  .contact-list a{text-decoration:none;font-weight:600}
+  .contact-list small{display:block;color:var(--ink-soft);font-weight:400}
+  form.order{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:14px;font-weight:700}
+  .field input,.field select,.field textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);width:100%}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--olive);box-shadow:0 0 0 3px rgba(31,77,58,.15)}
+  .field textarea{min-height:110px;resize:vertical}
+  .checks{display:flex;flex-wrap:wrap;gap:8px}
+  .checks label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;cursor:pointer;background:#fff}
+  .checks input{accent-color:var(--pomegranate)}
+  .checks label:has(input:checked){border-color:var(--pomegranate);background:#fbe9e5}
+  .form-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:4px}
+  .form-foot small{color:var(--ink-soft);font-size:13.5px;flex:1;min-width:200px}
+  .toast{grid-column:1/-1;background:var(--olive);color:var(--cream);padding:12px 16px;border-radius:12px;font-size:15px;display:none}
+  .toast.show{display:block}
+  @media (max-width:880px){ .order-grid{grid-template-columns:1fr} }
+  @media (max-width:560px){ form.order{grid-template-columns:1fr;padding:24px} }
+
+  /* footer */
+  footer{background:var(--olive);color:var(--cream);padding:56px 0 30px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:center}
+  .foot .big{font-family:'Aref Ruqaa',serif;font-size:56px;color:var(--saffron);line-height:1}
+  .foot p{opacity:.8}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;opacity:.85}
+  .foot-links a:hover{opacity:1;color:var(--saffron)}
+  .copy{margin-top:34px;padding-top:20px;border-top:1px solid rgba(247,239,225,.18);font-size:13.5px;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* floating whatsapp */
+  .fab{position:fixed;bottom:22px;inset-inline-end:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(0,0,0,.4);transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<div class="khayamiya" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Sofre Dayma">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#a8321f"/>
+        <circle cx="20" cy="20" r="13" fill="none" stroke="#e3a12f" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="6" fill="#f7efe1"/>
+        <g fill="#f7efe1"><circle cx="20" cy="7.5" r="2.4"/><circle cx="20" cy="32.5" r="2.4"/><circle cx="7.5" cy="20" r="2.4"/><circle cx="32.5" cy="20" r="2.4"/></g>
+      </svg>
+      <span class="logo-text"><span class="logo-ar">سفرة دايمة</span><span class="logo-en">Sofre Dayma</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#story" data-i18n="nav.story"></a></li>
+      <li><a href="#menu" data-i18n="nav.menu"></a></li>
+      <li><a href="#packages" data-i18n="nav.packages"></a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery"></a></li>
+      <li><a href="#order" data-i18n="nav.order"></a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <a href="#order" class="btn btn-primary btn-sm" data-i18n="cta.order"></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero stars" style="padding:0">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="hero.eyebrow"></span>
+        <h1>سفرة دايمة</h1>
+        <div class="translit" data-i18n="hero.translit"></div>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="hero-ctas">
+          <a href="#order" class="btn btn-primary" data-i18n="cta.planTable"></a>
+          <a href="#menu" class="btn btn-ghost" data-i18n="cta.seeMenu"></a>
+        </div>
+        <div class="hero-meta">
+          <div><b data-i18n="hero.m1b"></b><span data-i18n="hero.m1"></span></div>
+          <div><b data-i18n="hero.m2b"></b><span data-i18n="hero.m2"></span></div>
+          <div><b data-i18n="hero.m3b"></b><span data-i18n="hero.m3"></span></div>
+        </div>
+      </div>
+
+      <!-- Illustrated top-down sofra -->
+      <svg class="sofra-art" viewBox="0 0 520 520" role="img" aria-label="Illustration of a round Egyptian sofra table full of dishes">
+        <defs>
+          <radialGradient id="wood" cx="50%" cy="45%" r="60%">
+            <stop offset="0" stop-color="#b9793f"/><stop offset="1" stop-color="#7a4520"/>
+          </radialGradient>
+          <radialGradient id="rice" cx="40%" cy="40%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ead9b4"/></radialGradient>
+          <radialGradient id="molo" cx="40%" cy="40%"><stop offset="0" stop-color="#5f8f3a"/><stop offset="1" stop-color="#2f5a1f"/></radialGradient>
+          <radialGradient id="duck" cx="40%" cy="35%"><stop offset="0" stop-color="#d98a3d"/><stop offset="1" stop-color="#8e4313"/></radialGradient>
+          <radialGradient id="bech" cx="40%" cy="40%"><stop offset="0" stop-color="#f6d58a"/><stop offset="1" stop-color="#c98b2d"/></radialGradient>
+        </defs>
+        <!-- table -->
+        <circle cx="260" cy="260" r="250" fill="url(#wood)"/>
+        <circle cx="260" cy="260" r="236" fill="none" stroke="#5a3115" stroke-width="3" opacity=".5"/>
+        <g class="spin">
+          <circle cx="260" cy="260" r="222" fill="none" stroke="#e3a12f" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round"/>
+        </g>
+        <!-- center tray: fattah -->
+        <circle cx="260" cy="260" r="92" fill="#c9c3b6"/>
+        <circle cx="260" cy="260" r="84" fill="#e9e4da"/>
+        <circle cx="260" cy="260" r="72" fill="url(#rice)"/>
+        <g fill="#7a3b1a">
+          <ellipse cx="238" cy="240" rx="16" ry="12"/><ellipse cx="282" cy="236" rx="14" ry="11"/>
+          <ellipse cx="262" cy="276" rx="17" ry="12"/><ellipse cx="228" cy="280" rx="12" ry="9"/><ellipse cx="292" cy="276" rx="12" ry="9"/>
+        </g>
+        <g fill="#2e6a51"><circle cx="252" cy="256" r="2.5"/><circle cx="272" cy="254" r="2.5"/><circle cx="246" cy="296" r="2.5"/><circle cx="300" cy="258" r="2.5"/></g>
+        <!-- molokhia bowl -->
+        <circle cx="128" cy="150" r="52" fill="#a8321f"/><circle cx="128" cy="150" r="42" fill="url(#molo)"/>
+        <path d="M108 140 q20 -14 40 4" stroke="#8fbf5a" stroke-width="3" fill="none" opacity=".6"/>
+        <!-- roast duck plate -->
+        <circle cx="392" cy="140" r="62" fill="#efe9dd"/><circle cx="392" cy="140" r="54" fill="#fff" stroke="#1f4d3a" stroke-width="3" stroke-dasharray="6 5"/>
+        <ellipse cx="392" cy="142" rx="34" ry="26" fill="url(#duck)"/>
+        <g fill="#2e6a51"><circle cx="356" cy="122" r="5"/><circle cx="428" cy="164" r="5"/><circle cx="360" cy="166" r="4"/></g>
+        <!-- mahshi plate -->
+        <circle cx="408" cy="372" r="64" fill="#e3a12f"/><circle cx="408" cy="372" r="56" fill="#fbf6ec"/>
+        <g>
+          <rect x="374" y="346" width="16" height="44" rx="8" fill="#4f7a2c" transform="rotate(-20 382 368)"/>
+          <rect x="396" y="340" width="16" height="44" rx="8" fill="#5c8a34" transform="rotate(10 404 362)"/>
+          <rect x="418" y="350" width="16" height="44" rx="8" fill="#a7c26a" transform="rotate(35 426 372)"/>
+          <ellipse cx="392" cy="398" rx="16" ry="11" fill="#c64d2f"/>
+          <ellipse cx="426" cy="402" rx="13" ry="10" fill="#7fa04a"/>
+        </g>
+        <!-- bechamel tray -->
+        <rect x="68" y="318" width="124" height="96" rx="16" fill="#9a9488"/>
+        <rect x="76" y="326" width="108" height="80" rx="11" fill="url(#bech)"/>
+        <g fill="#9b5a18" opacity=".55"><circle cx="100" cy="350" r="6"/><circle cx="140" cy="342" r="5"/><circle cx="160" cy="380" r="7"/><circle cx="112" cy="386" r="5"/></g>
+        <!-- bread -->
+        <g>
+          <circle cx="260" cy="70" r="30" fill="#d9a560"/><circle cx="260" cy="70" r="24" fill="#e7bd7d"/>
+          <circle cx="292" cy="82" r="24" fill="#d9a560" opacity=".95"/>
+          <g fill="#b07a37"><circle cx="252" cy="62" r="2"/><circle cx="266" cy="76" r="2"/><circle cx="258" cy="80" r="2"/></g>
+        </g>
+        <!-- salad + tahini -->
+        <circle cx="262" cy="450" r="36" fill="#fbf6ec" stroke="#a8321f" stroke-width="4"/>
+        <g><circle cx="250" cy="442" r="8" fill="#d93a2b"/><circle cx="270" cy="456" r="8" fill="#d93a2b"/><circle cx="268" cy="436" r="7" fill="#7fb04a"/><circle cx="252" cy="460" r="7" fill="#7fb04a"/></g>
+        <circle cx="160" cy="250" r="26" fill="#fbf6ec" stroke="#1f4d3a" stroke-width="3"/><circle cx="160" cy="250" r="18" fill="#e8d6ae"/>
+        <circle cx="360" cy="262" r="24" fill="#fbf6ec" stroke="#1f4d3a" stroke-width="3"/><circle cx="360" cy="262" r="16" fill="#c7d98a"/>
+        <!-- glasses -->
+        <g opacity=".9"><circle cx="196" cy="90" r="14" fill="#7a1f3d" stroke="#fff" stroke-width="3"/><circle cx="336" cy="440" r="14" fill="#e3a12f" stroke="#fff" stroke-width="3"/><circle cx="460" cy="260" r="13" fill="#7a1f3d" stroke="#fff" stroke-width="3"/><circle cx="58" cy="244" r="13" fill="#e3a12f" stroke="#fff" stroke-width="3"/></g>
+      </svg>
+    </div>
+    <div class="khayamiya" aria-hidden="true"></div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story-grid">
+      <div class="quote-card reveal">
+        <div class="ar">سفرة دايمة</div>
+        <div class="gloss" data-i18n="story.gloss"></div>
+        <p class="note" data-i18n="story.note"></p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="story.eyebrow"></span>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 data-i18n="story.title"></h2>
+          <p data-i18n="story.body"></p>
+        </div>
+        <div class="pillars">
+          <div class="pillar"><div class="pillar-ico">🍲</div><div><h3 data-i18n="story.p1t"></h3><p data-i18n="story.p1"></p></div></div>
+          <div class="pillar"><div class="pillar-ico">🧺</div><div><h3 data-i18n="story.p2t"></h3><p data-i18n="story.p2"></p></div></div>
+          <div class="pillar"><div class="pillar-ico">🤲</div><div><h3 data-i18n="story.p3t"></h3><p data-i18n="story.p3"></p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="menu-section stars">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow" data-i18n="menu.eyebrow"></span>
+        <h2 data-i18n="menu.title"></h2>
+        <p data-i18n="menu.sub"></p>
+      </div>
+      <div class="tabs" role="tablist" id="menuTabs"></div>
+      <div id="menuPanels"></div>
+      <p class="menu-note" data-i18n="menu.note"></p>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow" data-i18n="pkg.eyebrow"></span>
+        <h2 data-i18n="pkg.title"></h2>
+        <p data-i18n="pkg.sub"></p>
+      </div>
+      <div class="packages">
+        <article class="pkg reveal">
+          <div class="ar-name">سفرة صغيرة</div>
+          <div class="serves" data-i18n="pkg.s1"></div>
+          <p data-i18n="pkg.d1"></p>
+          <ul data-i18n-list="pkg.l1"></ul>
+          <a href="#order" class="btn btn-ghost" data-pkg="small" data-i18n="cta.choose"></a>
+        </article>
+        <article class="pkg featured reveal">
+          <span class="badge" data-i18n="pkg.popular"></span>
+          <div class="ar-name">سفرة العيلة</div>
+          <div class="serves" data-i18n="pkg.s2"></div>
+          <p data-i18n="pkg.d2"></p>
+          <ul data-i18n-list="pkg.l2"></ul>
+          <a href="#order" class="btn" data-pkg="family" data-i18n="cta.choose"></a>
+        </article>
+        <article class="pkg reveal">
+          <div class="ar-name">سفرة الفرح</div>
+          <div class="serves" data-i18n="pkg.s3"></div>
+          <p data-i18n="pkg.d3"></p>
+          <ul data-i18n-list="pkg.l3"></ul>
+          <a href="#order" class="btn btn-ghost" data-pkg="event" data-i18n="cta.choose"></a>
+        </article>
+      </div>
+
+      <div class="section-head center reveal" style="margin-top:96px">
+        <span class="eyebrow" data-i18n="occ.eyebrow"></span>
+        <h2 data-i18n="occ.title"></h2>
+      </div>
+      <div class="occasions">
+        <div class="occ reveal"><span class="ico">🌙</span><h3 data-i18n="occ.o1t"></h3><p data-i18n="occ.o1"></p></div>
+        <div class="occ reveal"><span class="ico">🏡</span><h3 data-i18n="occ.o2t"></h3><p data-i18n="occ.o2"></p></div>
+        <div class="occ reveal"><span class="ico">💍</span><h3 data-i18n="occ.o3t"></h3><p data-i18n="occ.o3"></p></div>
+        <div class="occ reveal"><span class="ico">💼</span><h3 data-i18n="occ.o4t"></h3><p data-i18n="occ.o4"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" data-i18n="steps.eyebrow"></span>
+        <h2 data-i18n="steps.title"></h2>
+        <p data-i18n="steps.sub"></p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">01</div><h3 data-i18n="steps.s1t"></h3><p data-i18n="steps.s1"></p></div>
+        <div class="step reveal"><div class="num">02</div><h3 data-i18n="steps.s2t"></h3><p data-i18n="steps.s2"></p></div>
+        <div class="step reveal"><div class="num">03</div><h3 data-i18n="steps.s3t"></h3><p data-i18n="steps.s3"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">@sofre.dayma</span>
+        <h2 data-i18n="gal.title"></h2>
+        <p data-i18n="gal.sub"></p>
+      </div>
+      <!-- Drop photos into sofre-dayma/images/ named 1.jpg … 5.jpg; until then a patterned tile shows. -->
+      <div class="gallery" id="gallery-grid"></div>
+      <div class="ig-link"><a class="btn btn-ghost" href="https://www.instagram.com/sofre.dayma/" target="_blank" rel="noopener" data-i18n="cta.instagram"></a></div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order" class="menu-section">
+    <div class="wrap order-grid">
+      <div class="reveal">
+        <span class="eyebrow" data-i18n="order.eyebrow"></span>
+        <div class="section-head" style="margin-bottom:0">
+          <h2 data-i18n="order.title"></h2>
+          <p data-i18n="order.sub"></p>
+        </div>
+        <ul class="contact-list">
+          <li><div class="pillar-ico">📷</div><div><a href="https://www.instagram.com/sofre.dayma/" target="_blank" rel="noopener">@sofre.dayma</a><small data-i18n="order.ig"></small></div></li>
+          <li id="waRow"><div class="pillar-ico">💬</div><div><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp</a><small data-i18n="order.wa"></small></div></li>
+          <li><div class="pillar-ico">⏰</div><div><span data-i18n="order.noticeT" style="font-weight:600"></span><small data-i18n="order.notice"></small></div></li>
+        </ul>
+      </div>
+
+      <form class="order reveal" id="orderForm" novalidate>
+        <div class="field"><label for="f-name" data-i18n="form.name"></label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-phone" data-i18n="form.phone"></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field"><label for="f-date" data-i18n="form.date"></label><input id="f-date" name="date" type="date"></div>
+        <div class="field"><label for="f-guests" data-i18n="form.guests"></label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric"></div>
+        <div class="field full"><label for="f-pkg" data-i18n="form.pkg"></label>
+          <select id="f-pkg" name="pkg">
+            <option value="custom" data-i18n="form.pkgCustom"></option>
+            <option value="small" data-i18n="form.pkgSmall"></option>
+            <option value="family" data-i18n="form.pkgFamily"></option>
+            <option value="event" data-i18n="form.pkgEvent"></option>
+          </select>
+        </div>
+        <div class="field full"><span style="font-size:14px;font-weight:700" data-i18n="form.dishes"></span><div class="checks" id="dishChecks"></div></div>
+        <div class="field full"><label for="f-notes" data-i18n="form.notes"></label><textarea id="f-notes" name="notes"></textarea></div>
+        <div class="toast" id="toast" role="status"></div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" data-i18n="form.send"></button>
+          <small data-i18n="form.hint"></small>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="big">سفرة دايمة</div><p data-i18n="foot.tag"></p></div>
+      <nav class="foot-links">
+        <a href="#menu" data-i18n="nav.menu"></a>
+        <a href="#packages" data-i18n="nav.packages"></a>
+        <a href="#order" data-i18n="nav.order"></a>
+        <a href="https://www.instagram.com/sofre.dayma/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> Sofre Dayma · سفرة دايمة</span><span data-i18n="foot.made"></span></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#order" aria-label="Order on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>
+</a>
+
+<script>
+/* ============================================================
+   SETTINGS — fill these in
+   WHATSAPP_NUMBER: international format, digits only, e.g. "201001234567"
+   Leave empty to send orders as an Instagram DM instead.
+   ============================================================ */
+const WHATSAPP_NUMBER = "";
+const INSTAGRAM_USER = "sofre.dayma";
+
+/* ---------------- menu data ---------------- */
+const MENU = [
+  { id:"mains", en:"Mains", ar:"الأطباق الرئيسية", items:[
+    { en:"Fattah with Lamb", ar:"فتة باللحمة", den:"Crisp baladi bread, vermicelli rice, garlic-vinegar tomato sauce and slow-cooked lamb.", dar:"عيش بلدي محمص، رز بالشعرية، صلصة بالخل والتوم ولحمة مسبكة.", color:"#e8d6ae", tag:{en:"Signature",ar:"طبق البيت"} },
+    { en:"Roast Duck", ar:"بط محمر", den:"Whole duck, boiled with mastic and cardamom, then roasted golden.", dar:"بط كامل مسلوق بالمستكة والحبهان ومحمر في الفرن.", color:"#b8642a" },
+    { en:"Molokhia & Chicken", ar:"ملوخية وفراخ", den:"Hand-minced molokhia with a sizzling garlic-coriander ta'leya, plus roasted chicken.", dar:"ملوخية مخروطة بالطشة، مع فراخ محمرة.", color:"#3f6e2a" },
+    { en:"Stuffed Pigeon", ar:"حمام محشي", den:"Pigeons stuffed with spiced freekeh or rice, roasted until crisp.", dar:"حمام محشي فريك أو رز بالتوابل ومحمر.", color:"#9a5b30" },
+    { en:"Kofta Tray", ar:"صينية كفتة", den:"Baked kofta with potatoes and tomato sauce, Egyptian-home style.", dar:"صينية كفتة بالبطاطس والصلصة في الفرن.", color:"#a8321f" },
+    { en:"Okra with Meat", ar:"بامية باللحمة", den:"Tender okra stewed with lamb in a tomato and garlic sauce.", dar:"بامية باللحمة في صلصة طماطم وتوم.", color:"#5f8f3a" },
+  ]},
+  { id:"mahshi", en:"Mahshi", ar:"المحاشي", items:[
+    { en:"Mixed Mahshi", ar:"محشي مشكل", den:"Zucchini, eggplant, peppers and tomatoes filled with herby rice.", dar:"كوسة وبتنجان وفلفل وطماطم بالرز والخضرة.", color:"#7fa04a", tag:{en:"Best seller",ar:"الأكثر طلبًا"} },
+    { en:"Vine Leaves", ar:"ورق عنب", den:"Tight-rolled vine leaves, tangy with lemon, simmered in stock.", dar:"ورق عنب ملفوف رفيع بالليمون ومطبوخ في الشوربة.", color:"#4f7a2c" },
+    { en:"Stuffed Cabbage", ar:"محشي كرنب", den:"Cabbage rolls with cumin-scented rice and tomato.", dar:"كرنب محشي رز بالكمون والطماطم.", color:"#a7c26a" },
+    { en:"Mombar", ar:"ممبار", den:"Crisp-fried mombar filled with spiced rice.", dar:"ممبار محشي رز متبل ومحمر.", color:"#8e4313" },
+  ]},
+  { id:"sides", en:"Sides & Trays", ar:"صواني وأطباق جانبية", items:[
+    { en:"Macarona Béchamel", ar:"مكرونة بشاميل", den:"Layers of penne, spiced minced meat and thick béchamel, baked golden.", dar:"مكرونة ولحمة مفرومة وبشاميل تقيل محمر.", color:"#e3b25a" },
+    { en:"Moussaka", ar:"مسقعة", den:"Fried eggplant and peppers baked in a rich tomato sauce.", dar:"بتنجان وفلفل مقلي في صلصة طماطم.", color:"#7a1f3d" },
+    { en:"Vermicelli Rice", ar:"رز بالشعرية", den:"The classic, buttery and fluffy.", dar:"الرز بالشعرية زي ما بنحبه.", color:"#f3e6c8" },
+    { en:"Sambousek", ar:"سمبوسك", den:"Cheese or meat sambousek, fried to order.", dar:"سمبوسك جبنة أو لحمة.", color:"#d9a560" },
+    { en:"Salads & Tahini", ar:"سلطات وطحينة", den:"Baladi salad, tahini and baba ghanoush.", dar:"سلطة بلدي، طحينة، بابا غنوج.", color:"#d93a2b" },
+  ]},
+  { id:"sweets", en:"Sweets", ar:"الحلويات", items:[
+    { en:"Om Ali", ar:"أم علي", den:"Flaky pastry baked in sweet milk with nuts and raisins.", dar:"رقاق باللبن والمكسرات والزبيب.", color:"#f0d9a8" },
+    { en:"Konafa", ar:"كنافة", den:"With cream, nuts or mango — by the tray.", dar:"بالقشطة أو المكسرات أو المانجا.", color:"#e3a12f" },
+    { en:"Basbousa", ar:"بسبوسة", den:"Semolina cake soaked in syrup, with almonds.", dar:"بسبوسة بالشربات واللوز.", color:"#c98b2d" },
+    { en:"Roz bel Laban", ar:"رز بلبن", den:"Creamy rice pudding, plain or baked.", dar:"رز بلبن عادي أو بالفرن.", color:"#fbf6ec" },
+  ]},
+];
+
+/* ---------------- translations ---------------- */
+const T = {
+  "nav.story":{en:"Our Story",ar:"حكايتنا"},
+  "nav.menu":{en:"Menu",ar:"المنيو"},
+  "nav.packages":{en:"Packages",ar:"السفر"},
+  "nav.gallery":{en:"Gallery",ar:"صور"},
+  "nav.order":{en:"Order",ar:"اطلب"},
+  "cta.order":{en:"Order now",ar:"اطلب دلوقتي"},
+  "cta.planTable":{en:"Plan your table",ar:"جهّز سفرتك"},
+  "cta.seeMenu":{en:"See the menu",ar:"شوف المنيو"},
+  "cta.choose":{en:"Choose this",ar:"اختار دي"},
+  "cta.instagram":{en:"Follow @sofre.dayma",ar:"تابعنا على إنستجرام"},
+
+  "hero.eyebrow":{en:"Egyptian home catering",ar:"أكل بيتي مصري"},
+  "hero.translit":{en:"“Sofre Dayma” — may your table always be full",ar:"ربنا يخليها عامرة دايمًا"},
+  "hero.lead":{en:"Home-cooked Egyptian food, made by the tray for every gathering — so you can sit with your guests instead of standing in the kitchen.",ar:"أكل بيت مصري بالصينية لكل عزومة — عشان تقعد مع ضيوفك بدل ما تقف في المطبخ."},
+  "hero.m1b":{en:"By the tray",ar:"بالصينية"},"hero.m1":{en:"from 6 to 100+ guests",ar:"من ٦ لـ ١٠٠ ضيف وأكتر"},
+  "hero.m2b":{en:"Made fresh",ar:"طازة"},"hero.m2":{en:"cooked on the day",ar:"بيتطبخ يوم الطلب"},
+  "hero.m3b":{en:"Delivered",ar:"توصيل"},"hero.m3":{en:"hot & ready to serve",ar:"سخن وجاهز للتقديم"},
+
+  "story.gloss":{en:"“May your table always be full.”",ar:"«ربنا يديمها نعمة»"},
+  "story.note":{en:"It’s what Egyptians say to thank whoever fed them. We named our kitchen after it — because a full table is the whole point.",ar:"دي الكلمة اللي بنقولها لأي حد أكّلنا. سمّينا مطبخنا بيها، لأن السفرة العامرة هي الحكاية كلها."},
+  "story.eyebrow":{en:"Our story",ar:"حكايتنا"},
+  "story.title":{en:"Cooked the way our mothers cooked",ar:"أكل زي أكل أمهاتنا"},
+  "story.body":{en:"No shortcuts, no frozen trays. Molokhia minced by hand, mahshi rolled one by one, béchamel made the slow way. We cook for your gathering like it’s our own family coming over.",ar:"من غير اختصارات ولا أكل مجمد. ملوخية مخروطة بالإيد، محشي متلف صباع صباع، وبشاميل معمول على مهله. بنطبخ لعزومتك كأنها عزومة عيلتنا."},
+  "story.p1t":{en:"Real home recipes",ar:"وصفات بيتي بجد"},"story.p1":{en:"Family recipes, generous portions, the taste you grew up with.",ar:"وصفات العيلة، كميات كريمة، والطعم اللي اتربينا عليه."},
+  "story.p2t":{en:"Ready to serve",ar:"جاهز للتقديم"},"story.p2":{en:"Arrives in serving trays — set it on the table and you’re done.",ar:"بيوصلك في صواني تقديم — حطها على السفرة وخلاص."},
+  "story.p3t":{en:"Made to your taste",ar:"على ذوقك"},"story.p3":{en:"Tell us your guests, your budget and your favourites — we build the sofra around you.",ar:"قولنا عدد ضيوفك وميزانيتك وأكلاتك المفضلة، وإحنا نجهز السفرة على مقاسك."},
+
+  "menu.eyebrow":{en:"The menu",ar:"المنيو"},
+  "menu.title":{en:"What’s on the sofra",ar:"إيه اللي على السفرة"},
+  "menu.sub":{en:"Order any dish by the tray, or mix and match into a full spread.",ar:"اطلب أي صنف بالصينية، أو جمّع سفرة كاملة على مزاجك."},
+  "menu.note":{en:"Priced per tray — message us for this week’s prices and tray sizes. The menu changes with the season.",ar:"الأسعار بالصينية — ابعتلنا عشان أسعار الأسبوع ومقاسات الصواني. المنيو بيتغير مع المواسم."},
+
+  "pkg.eyebrow":{en:"Ready-made spreads",ar:"سُفر جاهزة"},
+  "pkg.title":{en:"Pick a sofra, we’ll fill it",ar:"اختار السفرة، وإحنا نعمّرها"},
+  "pkg.sub":{en:"Starting points — every package can be adjusted to your guests and your taste.",ar:"دي بداية — كل سفرة ممكن نعدّلها على عدد ضيوفك وذوقك."},
+  "pkg.popular":{en:"Most ordered",ar:"الأكثر طلبًا"},
+  "pkg.s1":{en:"6 – 8 guests",ar:"٦ – ٨ أفراد"},
+  "pkg.d1":{en:"A cosy table for a Friday lunch or a small get-together.",ar:"سفرة لطيفة لغدا الجمعة أو لمة صغيرة."},
+  "pkg.l1":{en:["1 main dish","1 mahshi tray","1 side tray","Salads & bread"],ar:["طبق رئيسي","صينية محشي","صينية جانبية","سلطات وعيش"]},
+  "pkg.s2":{en:"12 – 15 guests",ar:"١٢ – ١٥ فرد"},
+  "pkg.d2":{en:"The full family spread — the one everyone asks “who made this?”",ar:"سفرة العيلة الكاملة — اللي الكل يسأل عليها «مين عامل الأكل ده؟»"},
+  "pkg.l2":{en:["2 main dishes","2 mahshi trays","Béchamel or moussaka","Salads, tahini & bread","1 dessert tray"],ar:["طبقين رئيسيين","صينيتين محشي","بشاميل أو مسقعة","سلطات وطحينة وعيش","صينية حلو"]},
+  "pkg.s3":{en:"30+ guests",ar:"٣٠ فرد وأكتر"},
+  "pkg.d3":{en:"Engagements, katb ketab, aqiqa, big iftars — built to order.",ar:"خطوبة، كتب كتاب، عقيقة، إفطار كبير — بنجهزها على الطلب."},
+  "pkg.l3":{en:["Custom menu","Mains, mahshi & trays","Sweets table","Serving setup on request"],ar:["منيو على مزاجك","رئيسي ومحشي وصواني","ترابيزة حلويات","تجهيز التقديم عند الطلب"]},
+
+  "occ.eyebrow":{en:"For every occasion",ar:"لكل مناسبة"},
+  "occ.title":{en:"Whatever brings people to your table",ar:"أيًا كان سبب اللمة"},
+  "occ.o1t":{en:"Ramadan iftar & sohour",ar:"إفطار وسحور رمضان"},"occ.o1":{en:"Book early — the month fills fast.",ar:"احجز بدري — الشهر بيتملي بسرعة."},
+  "occ.o2t":{en:"Family gatherings",ar:"عزومات العيلة"},"occ.o2":{en:"Friday lunches, Eid visits, birthdays.",ar:"غدا الجمعة، زيارات العيد، أعياد الميلاد."},
+  "occ.o3t":{en:"Engagements & celebrations",ar:"خطوبة وكتب كتاب"},"occ.o3":{en:"Big spreads, served beautifully.",ar:"سفرة كبيرة ومتقدمة بشياكة."},
+  "occ.o4t":{en:"Office lunches",ar:"غدا الشغل"},"occ.o4":{en:"Feed the team something real.",ar:"أكّل الفريق أكل بيتي بجد."},
+
+  "steps.eyebrow":{en:"How it works",ar:"إزاي تطلب"},
+  "steps.title":{en:"Three steps to a full table",ar:"٣ خطوات لسفرة عامرة"},
+  "steps.sub":{en:"Simple, personal, and handled by a real person from start to finish.",ar:"سهلة وشخصية، وفيه حد بيتابع معاك من الأول للآخر."},
+  "steps.s1t":{en:"Tell us about your gathering",ar:"احكيلنا عن عزومتك"},"steps.s1":{en:"Date, number of guests and the dishes you love — use the form below or message us.",ar:"الميعاد وعدد الضيوف والأكلات اللي بتحبها — من الفورم تحت أو ابعتلنا رسالة."},
+  "steps.s2t":{en:"We build your sofra",ar:"بنجهزلك السفرة"},"steps.s2":{en:"We suggest quantities and a menu that fits your budget, then confirm.",ar:"بنقترح الكميات والمنيو على قد ميزانيتك، وبعدين نأكد."},
+  "steps.s3t":{en:"Sit down and enjoy",ar:"اقعد واستمتع"},"steps.s3":{en:"Your food arrives hot, in serving trays, on time. You just say “bel hana”.",ar:"الأكل يوصلك سخن في صواني التقديم في ميعاده. وانت بس تقول «بالهنا والشفا»."},
+
+  "gal.title":{en:"From our kitchen",ar:"من مطبخنا"},
+  "gal.sub":{en:"See what we’ve been cooking lately on Instagram.",ar:"شوف آخر حاجات طبخناها على إنستجرام."},
+
+  "order.eyebrow":{en:"Order",ar:"اطلب"},
+  "order.title":{en:"Let’s set your table",ar:"يلا نجهز سفرتك"},
+  "order.sub":{en:"Fill in what you know — we’ll reply with a menu and a price.",ar:"اكتب اللي تعرفه — وهنرد عليك بمنيو وسعر."},
+  "order.ig":{en:"DM us any time",ar:"ابعتلنا رسالة في أي وقت"},
+  "order.wa":{en:"Fastest way to reach us",ar:"أسرع طريقة توصلنا"},
+  "order.noticeT":{en:"Order ahead",ar:"اطلب بدري"},
+  "order.notice":{en:"The earlier you book, the more we can do — especially for big events.",ar:"كل ما تحجز بدري كل ما نقدر نعمل أكتر — خصوصًا في المناسبات الكبيرة."},
+
+  "form.name":{en:"Your name",ar:"الاسم"},
+  "form.phone":{en:"Phone",ar:"رقم الموبايل"},
+  "form.date":{en:"Date of gathering",ar:"ميعاد العزومة"},
+  "form.guests":{en:"Number of guests",ar:"عدد الضيوف"},
+  "form.pkg":{en:"Package",ar:"السفرة"},
+  "form.pkgCustom":{en:"Custom — I’ll choose dishes",ar:"على مزاجي — هختار الأصناف"},
+  "form.pkgSmall":{en:"Sofra Soghayara (6–8)",ar:"سفرة صغيرة (٦–٨)"},
+  "form.pkgFamily":{en:"Sofret El-Eila (12–15)",ar:"سفرة العيلة (١٢–١٥)"},
+  "form.pkgEvent":{en:"Sofret El-Farah (30+)",ar:"سفرة الفرح (+٣٠)"},
+  "form.dishes":{en:"Dishes you’d like",ar:"الأصناف اللي عايزها"},
+  "form.notes":{en:"Anything else? (address, allergies, budget…)",ar:"أي تفاصيل تانية؟ (العنوان، حساسية، الميزانية…)"},
+  "form.send":{en:"Send my order",ar:"ابعت الطلب"},
+  "form.hint":{en:"This opens a chat with your order already written — nothing is charged.",ar:"هيفتحلك شات والطلب مكتوب جاهز — مفيش أي دفع دلوقتي."},
+  "form.need":{en:"Please add your name and phone number.",ar:"من فضلك اكتب الاسم ورقم الموبايل."},
+  "form.copied":{en:"Your order was copied — paste it into the Instagram chat that just opened.",ar:"اتنسخ الطلب — الصقه في شات إنستجرام اللي اتفتح."},
+
+  "foot.tag":{en:"Egyptian home cooking, by the tray.",ar:"أكل بيت مصري بالصينية."},
+  "foot.made":{en:"Bel hana wel shefa ♥",ar:"بالهنا والشفا ♥"},
+};
+
+/* ---------------- rendering ---------------- */
+let lang = "ar";
+try { lang = localStorage.getItem("sd-lang") || (navigator.language||"").toLowerCase().startsWith("ar") ? (localStorage.getItem("sd-lang") || "ar") : "en"; } catch(e){ lang = (navigator.language||"").startsWith("ar") ? "ar" : "en"; }
+
+function t(key){ const v=T[key]; return v ? v[lang] : key; }
+
+function buildMenu(){
+  const tabs=document.getElementById("menuTabs"), panels=document.getElementById("menuPanels");
+  const active = tabs.querySelector('[aria-selected="true"]')?.dataset.id || MENU[0].id;
+  tabs.innerHTML=""; panels.innerHTML="";
+  MENU.forEach(cat=>{
+    const b=document.createElement("button");
+    b.className="tab"; b.type="button"; b.role="tab"; b.dataset.id=cat.id;
+    b.textContent=cat[lang]; b.setAttribute("aria-selected", cat.id===active);
+    b.onclick=()=>{ tabs.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected", x===b)); panels.querySelectorAll(".menu-panel").forEach(p=>p.classList.toggle("active", p.dataset.id===cat.id)); };
+    tabs.appendChild(b);
+    const p=document.createElement("div");
+    p.className="menu-panel"+(cat.id===active?" active":""); p.dataset.id=cat.id; p.role="tabpanel";
+    cat.items.forEach(it=>{
+      const other = lang==="ar" ? it.en : it.ar;
+      p.insertAdjacentHTML("beforeend",
+        `<div class="dish"><span class="dish-dot" style="background:${it.color}"></span><div style="flex:1">
+          <div class="dish-top"><h3>${it[lang]}</h3><span class="alt">${other}</span></div>
+          <p>${lang==="ar"?it.dar:it.den}</p>${it.tag?`<span class="tag">${it.tag[lang]}</span>`:""}
+        </div></div>`);
+    });
+    panels.appendChild(p);
+  });
+}
+
+function buildChecks(){
+  const box=document.getElementById("dishChecks");
+  const checked=new Set([...box.querySelectorAll("input:checked")].map(i=>i.value));
+  box.innerHTML="";
+  MENU.forEach(cat=>cat.items.forEach(it=>{
+    box.insertAdjacentHTML("beforeend",`<label><input type="checkbox" value="${it.en}" ${checked.has(it.en)?"checked":""}> ${it[lang]}</label>`);
+  }));
+}
+
+function buildGallery(){
+  const g=document.getElementById("gallery-grid"); if(g.children.length) return;
+  const labels=[["سفرة دايمة","@sofre.dayma"],["محشي","Mahshi"],["فتة","Fattah"],["بشاميل","Béchamel"],["حلويات","Sweets"]];
+  labels.forEach((l,i)=>{
+    const a=document.createElement("a");
+    a.className="g-item stars"; a.href="https://www.instagram.com/"+INSTAGRAM_USER+"/"; a.target="_blank"; a.rel="noopener";
+    a.innerHTML=`<div class="g-fallback"><div><span>${l[0]}</span><small>${l[1]}</small></div></div>`;
+    const img=new Image(); img.alt=l[1]; img.loading="lazy";
+    img.onload=()=>{ a.innerHTML=""; a.appendChild(img); };
+    img.src=`images/${i+1}.jpg`;
+    g.appendChild(a);
+  });
+}
+
+function applyLang(){
+  const html=document.documentElement;
+  html.lang=lang; html.dir= lang==="ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ el.textContent=t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-list]").forEach(el=>{ el.innerHTML=(T[el.dataset.i18nList][lang]).map(x=>`<li>${x}</li>`).join(""); });
+  document.getElementById("langBtn").textContent = lang==="ar" ? "EN" : "عربي";
+  buildMenu(); buildChecks();
+  try{ localStorage.setItem("sd-lang",lang); }catch(e){}
+}
+
+document.getElementById("langBtn").onclick=()=>{ lang = lang==="ar"?"en":"ar"; applyLang(); };
+
+/* package buttons preselect the form */
+document.querySelectorAll("[data-pkg]").forEach(a=>a.addEventListener("click",()=>{ document.getElementById("f-pkg").value=a.dataset.pkg; }));
+
+/* whatsapp links */
+const waBase = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : null;
+if(waBase){ document.getElementById("waLink").href=waBase; document.getElementById("fab").href=waBase; document.getElementById("fab").target="_blank"; }
+else { document.getElementById("waRow").style.display="none"; document.getElementById("fab").style.display="none"; }
+
+/* order form -> prefilled message */
+document.getElementById("orderForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const f=e.target, toast=document.getElementById("toast");
+  const name=f.name.value.trim(), phone=f.phone.value.trim();
+  if(!name||!phone){ toast.textContent=t("form.need"); toast.classList.add("show"); return; }
+  const dishes=[...f.querySelectorAll("#dishChecks input:checked")].map(i=>i.parentElement.textContent.trim());
+  const pkg=f.pkg.options[f.pkg.selectedIndex].textContent;
+  const L = lang==="ar"
+    ? ["طلب جديد — سفرة دايمة","الاسم","الموبايل","الميعاد","عدد الضيوف","السفرة","الأصناف","ملاحظات"]
+    : ["New order — Sofre Dayma","Name","Phone","Date","Guests","Package","Dishes","Notes"];
+  const lines=[`🍽️ ${L[0]}`,`${L[1]}: ${name}`,`${L[2]}: ${phone}`];
+  if(f.date.value) lines.push(`${L[3]}: ${f.date.value}`);
+  if(f.guests.value) lines.push(`${L[4]}: ${f.guests.value}`);
+  lines.push(`${L[5]}: ${pkg}`);
+  if(dishes.length) lines.push(`${L[6]}: ${dishes.join("، ")}`);
+  if(f.notes.value.trim()) lines.push(`${L[7]}: ${f.notes.value.trim()}`);
+  const msg=lines.join("\n");
+  if(waBase){
+    window.open(`${waBase}?text=${encodeURIComponent(msg)}`,"_blank");
+  } else {
+    try{ await navigator.clipboard.writeText(msg); }catch(err){}
+    toast.textContent=t("form.copied"); toast.classList.add("show");
+    window.open(`https://ig.me/m/${INSTAGRAM_USER}`,"_blank");
+  }
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+buildGallery(); applyLang();
+</script>
+</body>
+</html>
